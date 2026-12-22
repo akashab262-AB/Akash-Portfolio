@@ -1,0 +1,128 @@
+.exp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.exp-card {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.exp-card__side {
+  padding: 28px 26px;
+  background-color: var(--bg-subtle);
+  border-right: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-card__type {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-cyan);
+  background-color: var(--accent-blue-soft);
+  border: 1px solid var(--border-medium);
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+}
+
+.exp-card__duration,
+.exp-card__org-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.exp-card__main {
+  padding: 28px 32px;
+}
+
+.exp-card__org {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.exp-card__subtitle {
+  font-size: 0.94rem;
+  color: var(--accent-blue);
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+.exp-card__block {
+  margin-bottom: 20px;
+}
+
+.exp-card__block:last-child {
+  margin-bottom: 0;
+}
+
+.exp-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.exp-card__areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exp-card__achievements {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-card__achievements li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+  line-height: 1.5;
+}
+
+.exp-card__achievements svg {
+  color: var(--status-success);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 780px) {
+  .exp-card {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-card__side {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: 20px 22px;
+  }
+
+  .exp-card__main {
+    padding: 22px;
+  }
+}

@@ -1,0 +1,133 @@
+.edu-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-light);
+}
+
+.edu-item {
+  display: grid;
+  grid-template-columns: 190px 44px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.edu-item__period {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  padding-top: 6px;
+}
+
+.edu-item__status {
+  display: inline-flex;
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  background-color: var(--accent-blue-soft);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+}
+
+.edu-item__marker {
+  display: flex;
+  justify-content: center;
+  padding-top: 3px;
+}
+
+.edu-item__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  color: var(--accent-navy);
+}
+
+.edu-item__content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.edu-item__degree {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+  line-height: 1.28;
+}
+
+.edu-item__institution {
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+}
+
+.edu-item__metric {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  min-width: 112px;
+}
+
+.edu-item__metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.edu-item__metric-value {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent-navy);
+  line-height: 1.15;
+}
+
+@media (max-width: 760px) {
+  .edu-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 0;
+  }
+
+  .edu-item__marker {
+    display: none;
+  }
+
+  .edu-item__period {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .edu-item__content {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .edu-item__metric {
+    align-items: flex-start;
+  }
+}
