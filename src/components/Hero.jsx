@@ -147,11 +147,13 @@ export default function Hero({ onOpenResume }) {
 
                 {avatarMode === 'photo' && personalInfo.profilePhoto ? (
                   <div className="hero__photo-wrap">
-                    <img
-                      src={personalInfo.profilePhoto}
-                      alt={`${personalInfo.name} — ${personalInfo.role}`}
-                      className="hero__portrait-img"
-                    />
+                    <div className="hero__portrait-ring">
+                      <img
+                        src={personalInfo.profilePhoto}
+                        alt={`${personalInfo.name} — ${personalInfo.role}`}
+                        className="hero__portrait-img"
+                      />
+                    </div>
                   </div>
                 ) : avatarMode === 'photo' ? (
                   <div className="hero__photo-empty">

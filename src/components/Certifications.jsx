@@ -3,9 +3,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  ExternalLink,
   Eye,
   FileCheck2,
-  FileClock,
   X,
 } from 'lucide-react';
 import { certifications } from '../data/portfolioData';
@@ -70,9 +70,9 @@ export default function Certifications() {
             <span className="section-eyebrow">Credentials</span>
             <h2 className="section-title">Certifications</h2>
             <p className="section-subtitle">
-              Seven completed certifications led by Data Analytics, Power BI, SQL, and Microsoft
-              Excel, plus supporting technical foundations. Original files preview full-size with
-              direct download once uploaded.
+              Five completed certifications across Data Analytics, Python, Generative AI, STEM
+              fundamentals, and web basics. Click any certificate for a full-size preview,
+              verification link, or original download.
             </p>
           </div>
 
@@ -93,8 +93,7 @@ export default function Certifications() {
 
         <div className="certs__grid">
           {filtered.map((cert, idx) => {
-            const hasFile = Boolean(cert.fileUrl);
-            const isImage = hasFile && cert.fileType === 'image';
+            const thumbSrc = cert.previewUrl || cert.fileUrl;
 
             return (
               <article key={cert.id} className="cert-card">
@@ -102,11 +101,11 @@ export default function Certifications() {
                   type="button"
                   className="cert-card__preview"
                   onClick={() => setActiveIndex(idx)}
-                  aria-label={`Preview details for ${cert.title}`}
+                  aria-label={`Preview ${cert.title} certificate`}
                 >
-                  {isImage ? (
+                  {thumbSrc ? (
                     <img
-                      src={cert.fileUrl}
+                      src={thumbSrc}
                       alt={`${cert.title} certificate from ${cert.issuer}`}
                       className="cert-card__img"
                       loading="lazy"
@@ -115,16 +114,9 @@ export default function Certifications() {
                     <div className="cert-card__doc-frame">
                       <span className="cert-card__doc-index">CERT {cert.index}</span>
                       <span className="cert-card__doc-icon" aria-hidden="true">
-                        {hasFile ? (
-                          <FileCheck2 size={24} strokeWidth={1.5} />
-                        ) : (
-                          <FileClock size={22} strokeWidth={1.5} />
-                        )}
+                        <FileCheck2 size={24} strokeWidth={1.5} />
                       </span>
                       <p className="cert-card__doc-issuer">{cert.issuer}</p>
-                      <p className="cert-card__doc-status">
-                        {hasFile ? 'Original PDF ready' : 'Original file pending upload'}
-                      </p>
                     </div>
                   )}
 
@@ -160,20 +152,30 @@ export default function Certifications() {
                       Preview
                     </button>
 
-                    {hasFile ? (
-                      <a
-                        href={cert.fileUrl}
-                        download
-                        className="cert-card__action-btn cert-card__action-btn--primary"
-                      >
-                        <Download size={14} strokeWidth={1.8} />
-                        Download
-                      </a>
-                    ) : (
-                      <span className="cert-card__action-pending" title={`Upload to ${cert.expectedFile}`}>
-                        Awaiting file
-                      </span>
-                    )}
+                    <div className="cert-card__action-group">
+                      {cert.verifyUrl && (
+                        <a
+                          href={cert.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="cert-card__action-btn"
+                          aria-label={`Verify ${cert.title} on Coursera`}
+                        >
+                          <ExternalLink size={14} strokeWidth={1.8} />
+                          Verify
+                        </a>
+                      )}
+                      {cert.fileUrl && (
+                        <a
+                          href={cert.fileUrl}
+                          download={cert.downloadName || true}
+                          className="cert-card__action-btn cert-card__action-btn--primary"
+                        >
+                          <Download size={14} strokeWidth={1.8} />
+                          Download
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </article>
@@ -214,32 +216,24 @@ export default function Certifications() {
 
             <div className="modal-body">
               <div className="cert-lightbox__viewer">
-                {activeCert.fileUrl && activeCert.fileType === 'image' ? (
+                {activeCert.previewUrl ? (
+                  <img
+                    src={activeCert.previewUrl}
+                    alt={`${activeCert.title} certificate from ${activeCert.issuer}`}
+                    className="cert-lightbox__img"
+                  />
+                ) : activeCert.fileUrl && activeCert.fileType === 'image' ? (
                   <img
                     src={activeCert.fileUrl}
                     alt={`${activeCert.title} certificate from ${activeCert.issuer}`}
                     className="cert-lightbox__img"
                   />
-                ) : activeCert.fileUrl && activeCert.fileType === 'pdf' ? (
+                ) : (
                   <iframe
                     src={activeCert.fileUrl}
                     title={`${activeCert.title} certificate PDF`}
                     className="cert-lightbox__pdf"
                   />
-                ) : (
-                  <div className="cert-lightbox__empty">
-                    <FileClock size={34} strokeWidth={1.4} aria-hidden="true" />
-                    <h4>Original certificate file not uploaded yet</h4>
-                    <p>
-                      No fabricated certificate image is displayed here. To enable full-size preview
-                      and direct download, place the original certificate at:
-                    </p>
-                    <code className="cert-lightbox__path">{activeCert.expectedFile}</code>
-                    <p className="cert-lightbox__hint">
-                      Then set <code>fileUrl</code> and <code>fileType</code> in{' '}
-                      <code>src/data/portfolioData.js</code>.
-                    </p>
-                  </div>
                 )}
               </div>
 
@@ -254,14 +248,20 @@ export default function Certifications() {
                 </div>
                 {activeCert.date && (
                   <div>
-                    <dt>Period</dt>
+                    <dt>Issued</dt>
                     <dd>{activeCert.date}</dd>
                   </div>
                 )}
-                {activeCert.grade && (
+                {activeCert.duration && (
                   <div>
-                    <dt>Grade</dt>
-                    <dd>{activeCert.grade}</dd>
+                    <dt>Duration</dt>
+                    <dd>{activeCert.duration}</dd>
+                  </div>
+                )}
+                {activeCert.credentialId && (
+                  <div>
+                    <dt>Credential ID</dt>
+                    <dd>{activeCert.credentialId}</dd>
                   </div>
                 )}
               </dl>
@@ -293,22 +293,39 @@ export default function Certifications() {
                   </button>
                 </div>
 
-                {activeCert.fileUrl ? (
-                  <a href={activeCert.fileUrl} download className="btn btn--primary btn--sm">
-                    <Download size={15} strokeWidth={1.8} />
-                    Download Original
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn btn--secondary btn--sm"
-                    disabled
-                    aria-disabled="true"
-                  >
-                    <Download size={15} strokeWidth={1.8} />
-                    File Pending
-                  </button>
-                )}
+                <div className="cert-lightbox__cta-group">
+                  {activeCert.verifyUrl && (
+                    <a
+                      href={activeCert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--secondary btn--sm"
+                    >
+                      <ExternalLink size={15} strokeWidth={1.8} />
+                      Verify Online
+                    </a>
+                  )}
+                  {activeCert.fileUrl && activeCert.fileType === 'pdf' && (
+                    <a
+                      href={activeCert.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--secondary btn--sm"
+                    >
+                      Open PDF
+                    </a>
+                  )}
+                  {activeCert.fileUrl && (
+                    <a
+                      href={activeCert.fileUrl}
+                      download={activeCert.downloadName || true}
+                      className="btn btn--primary btn--sm"
+                    >
+                      <Download size={15} strokeWidth={1.8} />
+                      Download Original
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </div>

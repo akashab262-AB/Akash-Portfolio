@@ -1,16 +1,16 @@
-# Original Certificates Directory
+# Uploaded Assets & Certificates
 
-Place your 7 original certificate files (PDF, PNG, JPG, or WebP) in this folder, then update the matching entry's `fileUrl` and `fileType` (`'pdf'` or `'image'`) inside `src/data/portfolioData.js`.
+## Profile & Resume (`public/`)
+- `profile.jpg` — Akash K profile photo (wired to `personalInfo.profilePhoto`)
+- `Akash_K_Resume.pdf` — Original resume PDF (wired to `personalInfo.resumeUrl`)
 
-Suggested filenames:
-1. `foundations-data-data-everywhere.pdf` — Foundations: Data, Data, Everywhere (Google / Coursera)
-2. `hello-python.pdf` — Hello, Python! (Google / Coursera)
-3. `gr-soft-tech-data-analytics.pdf` — Data Analytics (Power BI & SQL) (GR Soft Tech)
-4. `gr-soft-tech-microsoft-excel.pdf` — Microsoft Excel (GR Soft Tech)
-5. `ibm-introduction-to-generative-ai.pdf` — Introduction to Generative AI (IBM SkillsBuild)
-6. `futureskills-digital-application-fundamentals.pdf` — Digital Application Fundamentals (STEM) (FutureSkills Prime / Nasscom)
-7. `ibm-html-css-javascript.pdf` — Introduction to HTML, CSS & JavaScript (IBM / Coursera)
+## Certifications Section (`public/certificates/`)
+1. `foundations-data-data-everywhere.pdf` (+ `-preview.jpg`) — Foundations: Data, Data, Everywhere (Google / Coursera, Nov 19, 2025)
+2. `hello-python.jpg` (+ `-preview.jpg`) — Hello, Python! (Google / Coursera, Feb 23, 2026)
+3. `ibm-introduction-to-generative-ai.pdf` (+ `-preview.jpg`) — Introduction to Generative AI (IBM SkillsBuild, 09 Sep 2025)
+4. `futureskills-digital-application-fundamentals.pdf` (+ `-preview.jpg`) — Digital Application Fundamentals (STEM) (FutureSkills Prime / Nasscom, 09 Sep 2025)
+5. `ibm-html-css-javascript.pdf` (+ `-preview.jpg`) — Introduction to HTML, CSS & JavaScript (IBM / Coursera, Dec 4, 2025)
 
-Also place optional assets in `public/`:
-- `public/profile.jpg` — update `personalInfo.profilePhoto = '/profile.jpg'`
-- `public/Akash_K_Resume.pdf` — update `personalInfo.resumeUrl = '/Akash_K_Resume.pdf'`
+## Internship & Training Section (GR Soft Tech, Trichy)
+1. `gr-soft-tech-data-analytics.jpg` — Data Analytics (Power BI & SQL), ID `GRC-26010`, Grade A (JUL 2026 – SEPT 2026)
+2. `gr-soft-tech-microsoft-excel.jpg` — Microsoft Excel, ID `GRC-26011`, Grade A (JUL 2026 – SEPT 2026)
